@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local environment
+.env
+
+# Local Spring configuration
+src/main/resources/application.properties
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
