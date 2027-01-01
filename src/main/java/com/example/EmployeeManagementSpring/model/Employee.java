@@ -1,44 +1,92 @@
 package com.example.EmployeeManagementSpring.model;
 
 import com.example.EmployeeManagementSpring.exception.InvalidEmployeeException;
+import jakarta.persistence.*;
+import org.hibernate.annotations.DynamicUpdate;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Entity
+@DynamicUpdate
+@Table(name = "EMPLOYEES")
 public class Employee {
-    private int id;
-    private String employeeName;
+    @Id
+    @Column(name = "EMPLOYEE_ID")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "javaEmployeeSequence")
+    @SequenceGenerator(name = "javaEmployeeSequence", sequenceName = "EMPLOYEES_SEQ", allocationSize = 1)
+    private Integer id; //Integer for a JPA entity's generated ID
+    // Because before an employee is saved, hibernate may use null to represent ID that has not been generated
+
+    @Column(name = "FIRST_NAME")
+    private String firstName;
+
+    @Column(name = "LAST_NAME")
+    private String lastName;
+
+    @Column(name = "EMAIL")
     private String employeeEmail;
+
+    @Column(name = "PHONE_NUMBER")
     private String employeePhone;
-    private EmployeeGender employeeGender;
-    private Double employeeSalary;
-    private EmployeePosition employeePosition;
 
-    public Employee(int id,
-                       String employeeName,
-                       String employeeEmail,
-                       String employeePhone,
-                       EmployeeGender employeeGender,
-                       EmployeePosition employeePosition,
-                       Double employeeSalary
-    ) throws InvalidEmployeeException {
-        if (id <= 0){
-            throw new InvalidEmployeeException.InvalidInputException("ID must be a positive number!");
-        }
-        this.id = id;
-        this.employeeName = employeeName;
-        this.employeeEmail = employeeEmail;
-        this.employeePhone = employeePhone;
-        this.employeeGender = employeeGender;
-        this.employeePosition = employeePosition;
-        this.employeeSalary = employeeSalary;
-    }
+    @Column(name = "HIRE_DATE")
+    private LocalDate employeeHireDate;
 
-    //Getter
+    @Column(name = "JOB_ID")
+    private String jobId;
 
-    public int getId() {
+    @Column(name = "SALARY")
+    private BigDecimal employeeSalary;
+
+    @Column(name = "COMMISSION_PCT")
+    private BigDecimal commissionPct;
+
+    @Column(name = "MANAGER_ID")
+    private Integer managerId;
+
+    @Column(name = "DEPARTMENT_ID")
+    private Integer departmentId;
+
+//    public Employee(
+//            Integer id,
+//            String firstName,
+//            String lastName,
+//            String employeeEmail,
+//            String employeePhone,
+//            LocalDate employeeHireDate,
+//            String jobId,
+//            BigDecimal employeeSalary,
+//            BigDecimal commissionPct,
+//            Integer managerId,
+//            Integer departmentId
+//    ) {
+//        this.id = id;
+//        this.firstName = firstName;
+//        this.lastName = lastName;
+//        this.employeeEmail = employeeEmail;
+//        this.employeePhone = employeePhone;
+//        this.employeeHireDate = employeeHireDate;
+//        this.jobId = jobId;
+//        this.employeeSalary = employeeSalary;
+//        this.commissionPct = commissionPct;
+//        this.managerId = managerId;
+//        this.departmentId = departmentId;
+//    }
+
+
+//Getter
+
+    public Integer getId() {
         return id;
     }
 
-    public String getEmployeeName() {
-        return employeeName;
+    public String getEmployeeFirstName() {
+        return firstName;
+    }
+
+    public String getEmployeeLastName() {
+        return lastName;
     }
 
     public String getEmployeeEmail() {
@@ -49,52 +97,70 @@ public class Employee {
         return employeePhone;
     }
 
-    public EmployeeGender getEmployeeGender() {
-        return employeeGender;
+    public LocalDate getEmployeeHireDate() {
+        return employeeHireDate;
     }
 
-    public Double getEmployeeSalary() {
+    public String getEmployeeJobId() {
+        return jobId;
+    }
+
+    public BigDecimal getEmployeeSalary() {
         return employeeSalary;
     }
 
-    public EmployeePosition getEmployeePosition() {
-        return employeePosition;
+    public BigDecimal getEmployeeCommissionPct() {
+        return commissionPct;
     }
 
-
-    //Setter
-    public void setId(int id) {
-        this.id = id;
+    public Integer getEmployeeManagerId() {
+        return managerId;
     }
 
-    public void setEmployeeName(String employeeName) throws InvalidEmployeeException{
-        if(employeeName == null || employeeName.trim().isEmpty()){
-            throw new InvalidEmployeeException.InvalidInputException("Name cannot be empty!");
-        }
-        this.employeeName = employeeName;
+    public Integer getEmployeeDepartmentId() {
+        return departmentId;
     }
 
-    public void setEmployeeEmail(String employeeEmail) throws InvalidEmployeeException {
-        if(employeeEmail == null || employeeEmail.trim().isEmpty()){
-            throw new InvalidEmployeeException.InvalidInputException("Email cannot be empty!");
-        }
+//Setter
+    //ID doesn't need setter
+
+    public void setEmployeeFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setEmployeeLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setEmployeeEmail(String employeeEmail) {
         this.employeeEmail = employeeEmail;
     }
 
-    public void setEmployeePhone(String employeePhone) throws InvalidEmployeeException {
+    public void setEmployeePhone(String employeePhone) {
         this.employeePhone = employeePhone;
     }
 
-    public void setEmployeeGender(EmployeeGender employeeGender) {
-        this.employeeGender = employeeGender;
+    public void setEmployeeHireDate(LocalDate employeeHireDate) {
+        this.employeeHireDate = employeeHireDate;
     }
 
-    public void setEmployeeSalary(Double employeeSalary) {
+    public void setEmployeeJobId(String jobId) {
+        this.jobId = jobId;
+    }
+
+    public void setEmployeeSalary(BigDecimal employeeSalary) {
         this.employeeSalary = employeeSalary;
     }
 
-    public void setEmployeePosition(EmployeePosition employeePosition) {
-        this.employeePosition = employeePosition;
+    public void setEmployeeCommissionPct(BigDecimal commissionPct) {
+        this.commissionPct = commissionPct;
     }
 
+    public void setEmployeeManagerId(Integer managerId) {
+        this.managerId = managerId;
+    }
+
+    public void setEmployeeDepartmentId(Integer departmentId) {
+        this.departmentId = departmentId;
+    }
 }
